@@ -1,7 +1,5 @@
 
 
-
-
 export const ACCENT = '#0affca';
 export const PURPLE = '#7c5cfc';
 export const AMBER = '#f5a623';
