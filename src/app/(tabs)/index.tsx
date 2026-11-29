@@ -1,8 +1,9 @@
-import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
+import { BG } from "@/constants/Colors";
+import { useRouter } from "expo-router";
+import React from "react";
+import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { services } from "../../../constants/services";
-import { useRouter} from "expo-router";
-
 
 const Home = () => {
   const navigate=useRouter()
@@ -10,9 +11,10 @@ const Home = () => {
     navigate.navigate('/')
   }
   return (
-    <SafeAreaView>
-      <View style={styles.container}>
-        <Text style={styles.title}>All your service in one place</Text>
+    <SafeAreaView style={styles.screen}>
+      <View style={styles.headingContainer} >
+        <Text>Good to see you</Text>
+        <Text style={styles.title} className="text-[#080808] font-semibold">All your service in one place</Text>
       </View>
       <View style={styles.searchBar} className=" border-1 border-indigo-950">
         <Text style={styles.search}>Search for a service</Text>
@@ -46,13 +48,17 @@ const Home = () => {
   );
 }
 const styles = StyleSheet.create({
-  container: {
+  screen:{
+    backgroundColor:BG
+  },
+  headingContainer: {
     display: 'flex',
     margin: 20,
-    paddingTop:20
+    paddingTop:20,
+   
   },
   title: {
-    color: '#141F66',
+    
     fontWeight: 'bold',
     fontSize: 25
   },
