@@ -1,24 +1,59 @@
 import { BG } from "@/constants/Colors";
 import { useRouter } from "expo-router";
 import React from "react";
-import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { services } from "../../../constants/services";
+import { services } from "../../constants/data";
+import Ionicons from "@react-native-vector-icons/ionicons";
+import MaterialIcons from '@react-native-vector-icons/material-icons';
 
 const Home = () => {
   const navigate=useRouter()
-  const handlePress=()=>{
-    navigate.navigate('/')
-  }
+ 
   return (
     <SafeAreaView style={styles.screen}>
-      <View style={styles.headingContainer} >
+      <View className="heading flex-row mx-5 justify-between ">
+        <View className="flex-row gap-3 items-center justify-center">
+          <Ionicons name="home" size={20}/>
+          <Text>FIXMATE</Text>
+        </View>
+        <View className="flex-row gap-3 items-center justify-center">
+          <Ionicons name="filter"size={20}/>
+         <View className="bg-indigo-200 p-2 rounded-full"><Ionicons name="person" size={20}/></View>
+        </View>
+      </View>
+      <View style={styles.title_container} >
         <Text>Good to see you</Text>
         <Text style={styles.title} className="text-[#080808] font-semibold">All your service in one place</Text>
       </View>
-      <View style={styles.searchBar} className=" border-1 border-indigo-950">
-        <Text style={styles.search}>Search for a service</Text>
+      <View style={styles.searchBar} className="flex-row gap-3 items-center bg-white rounded-2xl mx-5 border-indigo-950">
+        <Ionicons name="search" size={20}/>
+        <TextInput style={styles.search} className="flex-1">Search for a service</TextInput>
+        <Ionicons name="filter" size={20}/>
       </View>
+     <View>
+ <View>
+  <ScrollView className=" p-2">
+    {services.map((service) => (
+      <TouchableOpacity
+        key={service.iconName}
+        className=" flex-row w-30 h-10 bg-indigo-100 rounded-lg items-center justify-center mx-2 gap-2"
+      >
+        <MaterialIcons
+          name={service.iconName}
+          size={20}
+          color="#141F66"
+        />
+
+        <Text className="text-indigo-950 text-xs text-center">
+          {service.title}
+        </Text>
+      </TouchableOpacity>
+    ))}
+  </ScrollView>
+</View>
+</View>
+       
       <View style={styles.box}>
         <View className="flex-1">
           <Text style={styles.box1Text}>Smart Home Repair & Service Platform</Text>
@@ -32,13 +67,7 @@ const Home = () => {
         <Text className="text-indigo-950">What needs fixing?</Text>
         <Text className="text-indigo-950">See all</Text>
       </View>
-      <View style={styles.services}>
-        {
-          services.map((service) => (
-        
-             <View key={service} style={styles.list}  ><TouchableOpacity onPress={()=>handlePress()}><Text>{service}</Text></TouchableOpacity></View>
-        ))}
-      </View>
+      
       <View style={styles.box3}>
         <Text className="text-white">image</Text>
         <Text className=" w-60 text-white">Verified Technicians Trusted & Professional</Text>
@@ -51,7 +80,7 @@ const styles = StyleSheet.create({
   screen:{
     backgroundColor:BG
   },
-  headingContainer: {
+  title_container: {
     display: 'flex',
     margin: 20,
     paddingTop:20,
@@ -64,11 +93,8 @@ const styles = StyleSheet.create({
   },
   searchBar: {
     display: 'flex',
-    outline: " 1px solid black",
-    borderRadius: 10,
-    padding: 10,
-    margin: 20,
-    width:'100px'
+    padding:5,
+
   },
   search: {
     fontSize: 15,
@@ -97,14 +123,7 @@ const styles = StyleSheet.create({
     justifyContent:'space-between',
     margin:20
   },
-  services: {
-    display: 'flex',
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    margin:10,
-    padding:10,
-    gap:15
-  },
+
   list: {
     display:'flex',
     alignItems:'center',
