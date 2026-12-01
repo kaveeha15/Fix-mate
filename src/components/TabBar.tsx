@@ -47,7 +47,9 @@ const TabBar = ({ state, descriptors, emitter, navigateToTab }: { state: any; de
     }
 
     return (
-        <View onLayout={onTabBarLayout} style={[styles.container, { marginBottom: insets.bottom }]} >
+        <View onLayout={onTabBarLayout}
+        className='bg-[#32313344] border-[#000]'
+        style={[styles.container, { marginBottom: insets.bottom }]} >
 
             <Animated.View style={[{
                 position: 'absolute',
@@ -117,10 +119,6 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         marginHorizontal: 20,
-        backgroundColor: BG,
-        borderTopWidth: 0,
-        borderWidth: 0.7,
-        borderColor: PURPLE,
         paddingVertical: 15,
         borderRadius: 16,
         width: width - 20,

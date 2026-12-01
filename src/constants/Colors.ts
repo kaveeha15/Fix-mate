@@ -9,4 +9,4 @@ export const CARD_BG = 'rgba(255,255,255,0.03)';
 export const BORDER = 'rgba(255,255,255,0.06)';
 export const DIM = 'rgba(255,255,255,0.35)';
 export const MID = 'rgba(255,255,255,0.6)';
-export const BG = '#030305'
+export const BG = '#f1eee8'
